@@ -43,7 +43,7 @@ m.run(build=True, threads=16)
 crash and scenarios can execute in parallel:
 
 ```bash
-python -m bcnexus.stages solve -s Base_CNZ_noCCS -a Kotzur -hg 4 -nc 1 --threads 16
+uv run python -m bcnexus.stages solve -s Base_CNZ_noCCS -a Kotzur -hg 4 -nc 1 --threads 16
 ```
 
 Results are written to `<scenario_results>/<N>ts/<YYYY_MM_DD>/`; the timeslice
@@ -52,18 +52,20 @@ count is read from `TIMESLICE.csv` rather than assumed.
 # Make targets
 
 Run from the repository root; `make help` prints this list with current
-variable values. On Windows use Git Bash/WSL, install make into the conda
-environment (`conda install -c conda-forge make`), or use `make.bat`.
+variable values. On Windows use Git Bash/WSL and install make if needed,
+or use `make.bat`.
 
 **Environment**
 
 | Target | Action |
 |---|---|
-| `make setup` | create the conda environment, install the package, init submodules |
-| `make update` | update the environment from `env/environment.yml` |
-| `make export` | export the environment back to `env/environment.yml` |
+| `make setup` | create the uv environment, sync dependencies, init submodules |
+| `make sync` | sync dependencies from `pyproject.toml` and `uv.lock` |
+| `make lock` | regenerate `uv.lock` |
+| `make update` | upgrade lockfile and sync environment |
+| `make export` | export dependencies to `env/requirements.txt` |
 | `make submodules` | initialise and update submodules |
-| `make clean` | remove the `bc_nexus` conda environment |
+| `make clean` | remove the local `.venv` |
 
 **Legacy entry points** (`workflow/scripts`)
 

@@ -7,7 +7,7 @@
 #   make solve SCEN=Base_CNZ_noCCS HG=4 NC=1 THREADS=16
 #
 # Sections:
-#   1. environment   conda env lifecycle                (unchanged)
+#   1. environment   uv environment lifecycle            (updated)
 #   2. legacy        workflow/scripts entry points      (unchanged)
 #   3. pipeline      bcnexus.stages CLI                 (new)
 #   4. reporting     master report index                (new)
@@ -15,7 +15,7 @@
 # Windows: `make` is not installed by default. Use Git Bash / WSL, install it
 # (`conda install -c conda-forge make`), or use make.bat.
 
-.PHONY: help setup update clean export submodules vscode all
+.PHONY: help setup sync lock update clean export submodules vscode all
 .PHONY: nexus about_nexus_scenarios nexus_plots plots
 .PHONY: build overlay datafile lp solve results run workflow
 .PHONY: index index-all reindex clean-index
@@ -29,7 +29,8 @@ NEXUS_TIMESLICES ?= 24
 # VIS   folder holding the CLEW_*.html reports
 # SCEN  scenario key in config/scenarios_bcnexus.yaml
 # ALGO  Kotzur | Niet     HG  hour grouping     NC  number of clusters
-PY        ?= python
+UV        ?= uv
+PY        ?= $(UV) run python
 VIS       ?= vis
 INDEX     ?= report/BCNexus_report_v1.html
 SCEN      ?= Base_CNZ_noCCS
@@ -49,10 +50,12 @@ help:
 	@echo "Usage: make <target> [VARIABLE=value]"
 	@echo ""
 	@echo "Environment:"
-	@echo "  setup            Create and set up the Conda environment"
-	@echo "  update           Update the Conda environment"
-	@echo "  clean            Remove the Conda environment"
-	@echo "  export           Export the Conda environment to a .yml file"
+	@echo "  setup            Create uv virtual env and sync dependencies"
+	@echo "  sync             Sync dependencies from pyproject.toml"
+	@echo "  lock             Regenerate uv.lock"
+	@echo "  update           Upgrade lockfile and sync environment"
+	@echo "  clean            Remove the local uv virtual environment"
+	@echo "  export           Export dependencies to env/requirements.txt"
 	@echo "  submodules       Initialize and install submodule packages"
 	@echo ""
 	@echo "Legacy model entry points (workflow/scripts):"
@@ -80,41 +83,46 @@ help:
 	@echo "  NEXUS_TIMESLICES Legacy timeslices     (default: $(NEXUS_TIMESLICES))"
 	@echo "  SCEN ALGO HG NC SOLVER THREADS VIS  -> $(SCEN) $(ALGO) $(HG) $(NC) $(SOLVER) $(THREADS) $(VIS)"
 	@echo "  INDEX            Master index output   (default: $(INDEX))"
+	@echo "  UV               uv executable         (default: $(UV))"
 	@echo ""
 	@echo "Examples:"
+	@echo "  make setup"
 	@echo "  make nexus NEXUS_SCENARIO=CNZ_1"
 	@echo "  make nexus_plots NEXUS_SCENARIO=CNZ_1 NEXUS_TIMESLICES=96"
 	@echo "  make run SCEN=Base_CNZ_noCCS HG=4 NC=1 THREADS=16"
 	@echo "  make index"
 
 # ---------------------------------------------------------------- 1. environment
-# Create and activate env, install dependencies
+# Create and sync uv environment
 setup:
-	@echo "Creating and setting up the environment..."
-	conda env create -f env/environment.yml
-	@echo "Installing local package..."
-	pip install -e .
+	@echo "Creating and syncing uv environment..."
+	$(UV) sync
 	git submodule init
-	@echo "Environment created. Please restart your shell or run 'conda activate bc_nexus' manually."
+	@echo "Environment ready. Use '$(UV) run ...' to execute commands."
 
-# Update the environment
+sync:
+	@$(UV) sync
+
+lock:
+	@$(UV) lock
+
+# Upgrade dependencies and sync environment
 update:
-	@echo "Updating environment..."
-	conda env update -f env/environment.yml
-	@echo "Environment updated. Please restart your shell or run 'conda activate bc_nexus' manually."
-	@echo "Installing local package..."
-	pip install -e .
+	@echo "Updating uv lockfile and syncing..."
+	$(UV) lock --upgrade
+	$(UV) sync
+	@echo "Environment updated."
 
-# Optional: clean up env
+# Remove local uv venv
 clean:
-	@echo "Removing the environment..."
-	conda env remove -n bc_nexus
+	@echo "Removing local .venv..."
+	rm -rf .venv
 	@echo "Environment removed."
 
 export:
-	@echo "Exporting the environment..."
-	conda env export -n bc_nexus > env/environment.yml
-	@echo "Environment exported to env/environment.yml."
+	@echo "Exporting requirements from uv lock..."
+	$(UV) export --no-hashes --format requirements-txt > env/requirements.txt
+	@echo "Environment exported to env/requirements.txt."
 
 submodules:
 	@echo "Initializing submodules..."
@@ -124,18 +132,18 @@ submodules:
 nexus:
 	@echo "Running BC Nexus model with 'workflow/scripts/BCNexus.py'..."
 	$(MAKE) about_nexus_scenarios
-	python workflow/scripts/BCNexus.py
+	$(PY) workflow/scripts/BCNexus.py
 
 # resources:
 # 	@echo "Running RESource builder workflow and resource assessment model with 'workflow/scripts/BCResource.py'..."
 # 	python workflow/scripts/BC_RESource.py
 
 about_nexus_scenarios:
-	python workflow/scripts/scenario_pipeline.py show_nexus_scenarios
+	$(PY) workflow/scripts/scenario_pipeline.py show_nexus_scenarios
 
 nexus_plots:
 	$(MAKE) about_nexus_scenarios
-	python workflow/scripts/plot_results_BCNexus.py $(NEXUS_SCENARIO) $(NEXUS_TIMESLICES)
+	$(PY) workflow/scripts/plot_results_BCNexus.py $(NEXUS_SCENARIO) $(NEXUS_TIMESLICES)
 
 plots:
 	@echo "Creating scenario plots..."
@@ -165,7 +173,7 @@ results:
 run: build overlay datafile lp solve results
 
 workflow:
-	@snakemake -s codebase/workflow_v3/Snakefile \
+	@$(UV) run snakemake -s codebase/workflow_v3/Snakefile \
 	          --configfile codebase/workflow_v3/config.yaml -j 1
 	@$(MAKE) index
 

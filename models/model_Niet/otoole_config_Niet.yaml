@@ -105,7 +105,7 @@ CapacityOfOneTechnologyUnit:
   - YEAR
   type: param
 CapacityToActivityUnit:
-  default: 1
+  default: 31.536
   dtype: float
   indices:
   - REGION
