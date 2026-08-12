@@ -33,8 +33,10 @@ Then ask the agent naturally, for example:
 Use the temporal-slicing-adjustment skill to plan how temporal aggregation should fit into this workflow.
 ```
 
-<!-- markdownlint-disable-next-line MD033 -->
-### Option 2: Skill plus prompt <span style="background-color: #fff3a3; color: black; padding: 0 0.25em; border-radius: 0.2em;">Developer Recommended</span>
+### Option 2: Skill plus prompt
+
+> [!TIP]
+> Developer recommended.
 
 Copy both the skill folder and `.github/prompts/timeslice-plan.prompt.md`.
 
