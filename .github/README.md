@@ -14,6 +14,7 @@ Copy these into the target repository with the same relative paths:
 - `.github/skills/temporal-slicing-adjustment/references/workflow-surfaces.md`
 
 ### Optional prompt trigger
+
 > [!TIP]
 > Developer recommended.
 
@@ -80,3 +81,9 @@ Reference repositories:
 If you want the agent to compare another model directly against BCNexus, use a multi-root workspace or clone BCNexus alongside the target repository.
 
 That is usually better than nesting BCNexus inside the other repository as a subdirectory.
+
+## Author
+
+This temporal slicing skill was authored for the BCNexus workflow by Md Eliasinul Islam.
+
+For background on the author or to reach out about using or adapting this skill, see [eliasinul.com](https://eliasinul.com).
