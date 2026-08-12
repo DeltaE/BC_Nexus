@@ -1,9 +1,11 @@
 # BC Nexus Model
 or **`BC-CLEWS-Model`**
 
-The objective of this project is to develop a model that integrates water, food, energy, and climate factors, calibrated to British Columbia specifications. Using the open-source Climate, Land, Energy, Water Systems (CLEWS) modeling platform, the model will examine the impacts of various decarbonization policies in British Columbia on the security of these interconnected systems. The model uses cost optimization assessments to identify the least expensive pathway and the most reliable energy technology mix to successfully implement the policies while still meeting policy constraints and demand. The model also identifies the points of interaction among the various sectors, such as the land requirements for energy, the water requirements for agriculture and energy systems, and the connection between food and water infrastructure. The term "nexus" is used to describe the model because it captures the interdependence of the various components and how changes in one component can affect the security of other components within the nexus.Related publications related to this model are [[1]](#1),[[2]](#2).
+This project develops an open-source model that integrates water, food, energy, and climate factors, calibrated to British Columbia. The model ui built on [OSeMOSYS framework](https://osemosys.github.io/). The model uses cost optimization assessments to identify the least expensive pathway and the most reliable energy technology mix to successfully implement the policies while still meeting policy constraints and demand. The model also identifies the points of interaction among the various sectors, such as the land requirements for energy, the water requirements for agriculture and energy systems, and the connection between food and water infrastructure. The term __nexus__ is used to describe the model because it captures the interdependence of the various components and how changes in one component can affect the security of other components within the nexus.
 
-The repository is broken into several main folders. The [__Wiki__](https://github.com/DeltaE/BC-CLEWS-Model/wiki) associated with this repository provides detailed information on the the model structure and the modelling methodology. Check the [__Public Dashboard__](https://deltae.github.io/BC-CLEWS-Model/).
+Relevant publications related to this model are [[1]](#1),[[2]](#2).
+
+For more please visit the official website of this model [BC-CLEWS-Model](https://deltae.github.io/BC-CLEWS-Model/).
 
 # Project Description
 Decarbonizing B.C.’s energy system
