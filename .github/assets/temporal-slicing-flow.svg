@@ -1,0 +1,73 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="accentA" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="accentB" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="accentC" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="accentD" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#panel)"/>
+  <text x="64" y="58" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800">Agent Workflow Map</text>
+  <text x="64" y="90" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="18">The skill first learns the model workflow, then maps it onto the BCNexus planning pattern.</text>
+
+  <g>
+    <rect x="62" y="128" width="245" height="190" rx="24" fill="white"/>
+    <rect x="62" y="128" width="245" height="14" rx="7" fill="url(#accentA)"/>
+    <text x="88" y="175" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">1. Learn Workflow</text>
+    <text x="88" y="212" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">Ask about:</text>
+    <text x="88" y="240" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="16">- scenario stages</text>
+    <text x="88" y="264" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="16">- storage algorithms</text>
+    <text x="88" y="288" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="16">- export and preprocess</text>
+  </g>
+
+  <g>
+    <rect x="337" y="128" width="245" height="190" rx="24" fill="white"/>
+    <rect x="337" y="128" width="245" height="14" rx="7" fill="url(#accentB)"/>
+    <text x="363" y="175" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">2. Classify Axis</text>
+    <text x="363" y="212" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">Decide whether temporal</text>
+    <text x="363" y="236" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">slicing is:</text>
+    <text x="363" y="264" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="16">- base workflow step</text>
+    <text x="363" y="288" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="16">- scenario axis</text>
+  </g>
+
+  <g>
+    <rect x="612" y="128" width="245" height="190" rx="24" fill="white"/>
+    <rect x="612" y="128" width="245" height="14" rx="7" fill="url(#accentC)"/>
+    <text x="638" y="175" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">3. Rewrite Inputs</text>
+    <text x="638" y="212" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">Plan temporal tables,</text>
+    <text x="638" y="236" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">clustered profiles, and</text>
+    <text x="638" y="260" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">storage mappings.</text>
+  </g>
+
+  <g>
+    <rect x="887" y="128" width="245" height="190" rx="24" fill="white"/>
+    <rect x="887" y="128" width="245" height="14" rx="7" fill="url(#accentD)"/>
+    <text x="913" y="175" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">4. Deliver Plan</text>
+    <text x="913" y="212" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">Return a workflow-specific</text>
+    <text x="913" y="236" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">implementation plan with</text>
+    <text x="913" y="260" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="17">checks and limitations.</text>
+  </g>
+
+  <path d="M307 223H337" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M582 223H612" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M857 223H887" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M328 209L347 223L328 237" stroke="#64748B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M603 209L622 223L603 237" stroke="#64748B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M878 209L897 223L878 237" stroke="#64748B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

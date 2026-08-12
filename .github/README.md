@@ -1,6 +1,10 @@
 # Agent Customizations In This Repository
 
+![Temporal Slicing Adjustment Banner](./assets/temporal-slicing-banner.svg)
+
 This folder contains workspace-scoped agent customizations for BCNexus.
+
+![Temporal Slicing Workflow Map](./assets/temporal-slicing-flow.svg)
 
 ## Temporal Slicing Reuse
 
