@@ -14,6 +14,8 @@ Copy these into the target repository with the same relative paths:
 - `.github/skills/temporal-slicing-adjustment/references/workflow-surfaces.md`
 
 ### Optional prompt trigger
+> [!TIP]
+> Developer recommended.
 
 If you also want a ready-made slash command, copy:
 
