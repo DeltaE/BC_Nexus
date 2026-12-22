@@ -115,7 +115,7 @@ CODERS:
   api_key:
     api_registration: https://auth.sesit.ca/if/flow/api-user-signup/
     # contact_for_request: mailto:modellingteam.sesit@uvic.ca  (not in use ?)
-    Elias: w0OksqQKMFMtKPbO # please collect your personal API !!!
+    Elias: your_coders_key # please collect your personal API !!!
     # user: API
   api_documentation: https://sesit.dev/api/docs
   EMH_dashboard: https://coders.cme-emh.ca/dashboard/nodes
